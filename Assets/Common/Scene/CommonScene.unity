@@ -1030,6 +1030,9 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::QuizManager
   questionUI: {fileID: 1560813595}
+  bulletHole_Parent: {fileID: 761681535}
+  bulletHole: {fileID: 3292691967478817649, guid: 8f6d3266e75d4e44d84cfdeb9ff784af, type: 3}
+  shotSe: {fileID: 11400000, guid: 92e3f2b87479af747933716944eb5d68, type: 2}
   reloadEffect: {fileID: 2938946155760242048, guid: 09e2bd6cffb13f14db3171fd4790db54, type: 3}
   reloadParent: {fileID: 840563082}
 --- !u!1 &220915472
@@ -4441,8 +4444,6 @@ MonoBehaviour:
   - {x: 500, y: 800}
   - {x: -500, y: 0}
   bulletHole_Parent: {fileID: 761681535}
-  bulletHole: {fileID: 3292691967478817649, guid: 8f6d3266e75d4e44d84cfdeb9ff784af, type: 3}
-  shotSe: {fileID: 11400000, guid: 92e3f2b87479af747933716944eb5d68, type: 2}
 --- !u!114 &960558788
 MonoBehaviour:
   m_ObjectHideFlags: 0

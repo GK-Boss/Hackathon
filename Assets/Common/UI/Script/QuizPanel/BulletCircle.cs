@@ -4,6 +4,8 @@ using UnityEngine.UI;
 
 public class BulletCircle : MonoBehaviour
 {
+    static public BulletCircle instance;
+
     [SerializeField] private Vector2 firstPos;
     [SerializeField] private float firstScale;
 
@@ -11,9 +13,6 @@ public class BulletCircle : MonoBehaviour
     private int pointIndex;
 
     [SerializeField] private Transform bulletHole_Parent;
-    [SerializeField] private BulletHole bulletHole;
-
-    [SerializeField] private AudioData shotSe;
 
     private Image image;
     private RectTransform circleRectTransform;
@@ -25,6 +24,8 @@ public class BulletCircle : MonoBehaviour
 
     private void Awake()
     {
+        instance = this;
+
         image = GetComponent<Image>();
         circleRectTransform = GetComponent<RectTransform>();
     }
@@ -81,11 +82,5 @@ public class BulletCircle : MonoBehaviour
 
             moveProgress = 0;
         }
-    }
-
-    public void Shot()
-    {
-        AudioManager.instance.PlaySE(shotSe);
-        Instantiate(bulletHole, transform.position, Quaternion.identity, bulletHole_Parent).Init(QuizManager.success);
     }
 }

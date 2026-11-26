@@ -97,8 +97,7 @@ public class LoadButton : MonoBehaviour
 
     public IEnumerator ShotBullet()
     {
-        bulletCircle.Shot();
-        bulletCircle.NonActive();
+        QuizManager.instance.ShotBullet();
         bulletImage.fillAmount = 0.777f;
 
         yield break;

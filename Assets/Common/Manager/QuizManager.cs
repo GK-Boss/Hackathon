@@ -1,7 +1,6 @@
 
 using System;
 using System.Threading.Tasks;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public class QuizManager : MonoBehaviour
@@ -10,6 +9,11 @@ public class QuizManager : MonoBehaviour
 
     [Header("UI")]
     [SerializeField] private QuestionUI questionUI;
+
+    [Header("Shot")]
+    [SerializeField] private Transform bulletHole_Parent;
+    [SerializeField] private BulletHole bulletHole;
+    [SerializeField] private AudioData shotSe;
 
     [Header("ReloadEffect")]
     [SerializeField] private ReloadEffect reloadEffect;
@@ -278,6 +282,19 @@ public class QuizManager : MonoBehaviour
         }
 
         return question;
+    }
+
+    public void RoadBullet()
+    {
+
+    }
+
+    public void ShotBullet()
+    {
+        AudioManager.instance.PlaySE(shotSe);
+
+        BulletCircle.instance.NonActive();
+        Instantiate(bulletHole, BulletCircle.instance.gameObject.transform.position, Quaternion.identity, bulletHole_Parent).Init(success);
     }
 }
 
